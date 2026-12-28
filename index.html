@@ -93,14 +93,138 @@
     .nav-links .nav-order:hover { border-color: var(--red-dark); background: var(--red-dark); }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(310px, .9fr) minmax(0, 1.1fr);
-      align-items: center;
-      gap: 4%;
-      max-width: 1320px;
-      min-height: 590px;
+      position: relative;
+      display: block;
+      max-width: none;
+      min-height: 650px;
       margin: 0 auto;
-      padding: 38px 5.5% 65px;
+      padding: 0;
+      isolation: isolate;
+      background: url("images/1dcb22d4-5e16-455e-a7b9-4080a6d3f497.png") center 52% / cover no-repeat;
+    }
+    .site-header { display: none; }
+    .hero-main-nav {
+      position: absolute;
+      z-index: 3;
+      top: 38px;
+      left: 13%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      width: 74%;
+    }
+    .hero-nav-links { display: flex; align-items: center; gap: clamp(28px, 4vw, 58px); }
+    .hero-nav-links a,
+    .hero-order {
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      text-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+    }
+    .hero-nav-links a:first-child { position: relative; }
+    .hero-nav-links a:first-child::after {
+      position: absolute;
+      right: 0;
+      bottom: -10px;
+      left: 0;
+      height: 2px;
+      background: #f1cf58;
+      content: "";
+    }
+    .hero-logo {
+      width: 118px;
+      height: 118px;
+      border: 4px solid #e5bf27;
+      border-radius: 50%;
+      background: #42120f;
+      object-fit: cover;
+    }
+    .hero-order {
+      justify-self: end;
+      min-width: 145px;
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #edc64b;
+      color: #1d211b;
+      text-shadow: none;
+    }
+    .hero-content {
+      position: absolute;
+      z-index: 2;
+      top: 28%;
+      left: 50%;
+      width: min(720px, 84%);
+      color: white;
+      text-align: center;
+      transform: translateX(-50%);
+      text-shadow: 0 2px 10px rgb(0 0 0 / 45%);
+    }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .hero-kicker::before,
+    .hero-kicker::after {
+      width: 80px;
+      height: 1px;
+      background: rgb(255 255 255 / 75%);
+      content: "";
+    }
+    .hero-content h1 {
+      max-width: none;
+      margin: 0 0 4px;
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 4.2vw, 58px);
+      font-weight: 400;
+      line-height: 1.08;
+      text-transform: none;
+    }
+    .hero-content p {
+      max-width: none;
+      margin: 0 0 18px;
+      color: white;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .hero-menu-button {
+      display: inline-flex;
+      min-width: 155px;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgb(255 255 255 / 80%);
+      border-radius: 999px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hero-scroll {
+      position: absolute;
+      z-index: 3;
+      bottom: 18px;
+      left: 50%;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 75%);
+      border-radius: 50%;
+      color: white;
+      font-size: 20px;
+      text-decoration: none;
+      transform: translateX(-50%);
     }
     .hero-copy { position: relative; z-index: 1; padding: 10px 0; animation: rise-in 650ms ease both; }
     .eyebrow {
@@ -155,54 +279,6 @@
     .button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
     .button.secondary:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
     .button .arrow { font-size: 17px; line-height: 1; }
-    .hero-photo {
-      position: relative;
-      min-height: 475px;
-      overflow: hidden;
-      background: #773d26;
-      animation: rise-in 700ms 90ms ease both;
-    }
-    .hero-photo > .social-photo { position: absolute; display: block; inset: 0; }
-    .hero-photo > .social-photo > img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      inset: 0;
-      object-fit: cover;
-      object-position: center;
-    }
-    .photo-note {
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 15px 17px;
-      background: var(--white);
-    }
-    .photo-note strong { font-family: var(--display); font-size: 21px; font-weight: 500; text-transform: uppercase; }
-    .photo-note span { color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-align: right; text-transform: uppercase; }
-    .hero-stamp {
-      position: absolute;
-      top: 22px;
-      left: -25px;
-      display: grid;
-      width: 94px;
-      height: 94px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--red);
-      color: white;
-      font-family: var(--display);
-      font-size: 16px;
-      line-height: 1.1;
-      text-align: center;
-      text-transform: uppercase;
-      transform: rotate(-9deg);
-    }
     .ticker {
       overflow: hidden;
       padding: 14px 0;
@@ -232,6 +308,13 @@
       font-size: clamp(25px, 3vw, 34px);
       font-weight: 600;
       line-height: 1.8;
+    }
+    .welcome-description {
+      max-width: 680px;
+      margin: 2px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
     }
     .section { max-width: 1320px; margin: auto; padding: 91px 5.5%; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
@@ -326,23 +409,38 @@
     .reviews-copy .button:hover { border-color: #e5d7a5; background: #e5d7a5; }
 
     @keyframes rise-in { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-    @media (min-width: 1440px) { .hero { min-height: 650px; } .hero-photo { min-height: 525px; } }
+    @media (min-width: 1440px) { .hero { min-height: 650px; } }
     @media (max-width: 900px) {
-      .site-header { min-height: 70px; padding-right: 5%; padding-left: 5%; }
-      .nav-links { gap: 17px; }
-      .nav-links a { font-size: 11px; }
-      .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: start; gap: 3%; min-height: 0; padding: 24px 5% 24px; }
-      h1 { font-size: clamp(50px, 6vw, 68px); }
-      .hero-photo { min-height: 390px; }
+      .hero {
+        min-height: 520px;
+        padding: 0;
+        background: url("images/1dcb22d4-5e16-455e-a7b9-4080a6d3f497.png") center 52% / cover no-repeat;
+      }
+      .hero-main-nav { left: 5%; width: 90%; }
+      .hero-nav-links { gap: 22px; }
+      .hero-logo { width: 96px; height: 96px; }
+      .hero-order { min-width: 120px; }
+      .hero-content { top: 31%; }
       .section { padding: 48px 5%; }
       .signature-copy { padding: 38px 8%; }
       .visit { gap: 5%; }
     }
     @media (max-width: 700px) {
-      .hero { grid-template-columns: 1fr; gap: 22px; min-height: 0; padding: 24px 5% 32px; }
-      .hero-copy { padding-top: 0; }
-      h1 { max-width: 430px; font-size: clamp(56px, 10vw, 72px); }
-      .hero-photo { min-height: 360px; margin-left: 14px; }
+      .hero {
+        min-height: 520px;
+        padding: 0;
+        background: url("images/1dcb22d4-5e16-455e-a7b9-4080a6d3f497.png") 62% center / cover no-repeat;
+      }
+      .hero-main-nav { top: 24px; grid-template-columns: 1fr auto; width: 90%; }
+      .hero-nav-links { position: absolute; top: 118px; left: 0; gap: 18px; }
+      .hero-nav-links a { font-size: 10px; }
+      .hero-logo { grid-column: 1; justify-self: start; width: 82px; height: 82px; }
+      .hero-order { grid-column: 2; min-width: 112px; min-height: 42px; font-size: 11px; }
+      .hero-content { top: 34%; width: 92%; }
+      .hero-kicker { font-size: 9px; letter-spacing: 2px; }
+      .hero-kicker::before, .hero-kicker::after { width: 36px; }
+      .hero-content h1 { font-size: clamp(32px, 9vw, 44px); }
+      .hero-content p { font-size: 11px; }
       .menu-items { grid-template-columns: 1fr; }
       .menu-order { align-items: flex-start; flex-direction: column; }
     }
@@ -360,11 +458,6 @@
       .hero-copy { padding-top: 0; }
       h1 { max-width: 430px; font-size: clamp(56px, 12vw, 72px); }
       .hero-copy > p { max-width: 390px; font-size: 14px; }
-      .hero-photo { min-height: 320px; margin-left: 14px; }
-      .hero-stamp { top: -10px; left: -15px; width: 78px; height: 78px; font-size: 13px; }
-      .photo-note { right: 11px; bottom: 11px; left: 11px; padding: 12px; }
-      .photo-note strong { font-size: 18px; }
-      .photo-note span { font-size: 9px; }
       .ticker { padding: 12px 0; font-size: 14px; }
       .ticker span { padding: 0 8px; }
       .welcome-band { padding: 18px 5%; }
@@ -411,31 +504,31 @@
   </header>
 
   <main>
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow">Your neighborhood food stop</div>
-        <h1 id="hero-title"><span class="hero-title-line">Good meat.</span><span class="hero-title-line">Better <span>bread.</span></span></h1>
-        <p>From a bakery-fresh manousha to something for the grill, find your next favorite at Al Rayes.</p>
-        <div class="actions">
-          <a class="button" href="https://maps.google.com/?q=AL+RAYES+Meats+%26+Eats,+251+Inkster+Rd,+Garden+City,+MI+48135" target="_blank" rel="noopener noreferrer">Location <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="button secondary" href="tel:+17347447541">Call 734-744-7541</a>
-          <a class="button" href="menu.html#menu-categories">Place a pickup order</a>
+    <section class="hero" id="home" aria-label="Al Rayes home">
+      <nav class="hero-main-nav" aria-label="Main navigation">
+        <div class="hero-nav-links">
+          <a href="menu.html">Menu</a>
+          <a href="#visit">Find us</a>
+          <a href="orders.html">Staff sign in</a>
         </div>
+        <img class="hero-logo" src="assets/al-rayes-logo.svg" alt="Al Rayes">
+        <a class="hero-order" href="menu.html">Order now</a>
+      </nav>
+      <div class="hero-content">
+        <div class="hero-kicker">Lebanese Butchery &amp; Bakery</div>
+        <h1>Authentic Lebanese Meats &amp; Bakery</h1>
+        <p>Premium Fresh Meats <span aria-hidden="true">&bull;</span> Traditional Lebanese Cuisine <span aria-hidden="true">&bull;</span> Oven-Baked Manousha</p>
+        <a class="hero-menu-button" href="menu.html">Menu <span aria-hidden="true">&nbsp;&nbsp;&rarr;</span></a>
       </div>
-      <div class="hero-photo">
-        <a class="social-photo" href="https://www.instagram.com/reel/DhXwShUPo9H/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="View this Al Rayes Instagram post">
-          <img src="assets/instagram-hero.jpg" alt="Al Rayes butcher at the meat counter" fetchpriority="high">
-        </a>
-        <div class="photo-note"><strong>Made for sharing.</strong><span>Made to be remembered</span></div>
-        <div class="hero-stamp" aria-hidden="true">A little<br>bit of<br>everything</div>
-      </div>
+      <a class="hero-scroll" href="#favorites" aria-label="Scroll to favorites">&darr;</a>
     </section>
 
     <div class="ticker" aria-label="Bakery, butcher, barbecue">
       <span>Fresh from the oven</span><b aria-hidden="true">✳</b><span>Ready for the grill</span><b aria-hidden="true">✳</b><span>Made for your table</span>
     </div>
     <section class="welcome-band" lang="ar" dir="rtl" aria-label="Al Rayes Arabic greeting">
-      <p class="welcome-arabic">مرحبا يا ريس، شو الأخبار؟ ماشي الحال، كلو تمام</p>
+      <p class="welcome-arabic">مرحبا ريس، شو الأخبار؟ ماشي الحال، كلو تمام</p>
+      <p class="welcome-description" lang="en" dir="ltr">Your neighborhood food stop. From a bakery-fresh manousha to something for the grill, find your next favorite at Al Rayes.</p>
     </section>
 
     <section class="section" id="favorites" aria-labelledby="favorites-title">
