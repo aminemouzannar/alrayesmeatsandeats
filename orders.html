@@ -50,13 +50,15 @@
     .status-message { min-height: 22px; margin: 10px 0 0; color: var(--muted); font-size: 11px; }
     .orders-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 24px 0 12px; }
     .orders-toolbar h2 { margin: 0; font-family: var(--display); font-size: 25px; font-weight: 500; text-transform: uppercase; }
-    .orders-toolbar-actions { display: flex; gap: 8px; }
+    .orders-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .orders-list { display: grid; gap: 10px; }
     .order-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 17px; border: 1px solid var(--line); background: var(--white); }
     .order-card h3 { margin: 0 0 5px; font-family: var(--display); font-size: 21px; font-weight: 500; }
     .order-card-meta { display: flex; flex-wrap: wrap; gap: 5px 14px; color: var(--muted); font-size: 10px; }
+    .order-card-meta a { color: var(--green); font-weight: 700; }
     .order-card-items { margin: 12px 0; padding-left: 18px; font-size: 12px; line-height: 1.7; }
     .order-card-total { font-size: 11px; font-weight: 700; }
+    .order-card-note { font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
     .order-card-actions { display: flex; min-width: 132px; flex-direction: column; align-items: stretch; gap: 8px; }
     .order-card-actions select { min-height: 38px; padding: 7px; border: 1px solid var(--line); background: white; color: var(--ink); font: 11px var(--body); }
     .empty-state { padding: 24px; border: 1px dashed var(--line); color: var(--muted); font-size: 12px; text-align: center; }
@@ -75,7 +77,7 @@
       .page-heading { align-items: flex-start; flex-direction: column; }
       h1 { font-size: 36px; }
       .order-card { grid-template-columns: 1fr; }
-      .order-card-actions { min-width: 0; flex-direction: row; }
+      .order-card-actions { min-width: 0; flex-direction: row; flex-wrap: wrap; }
       .order-card-actions select, .order-card-actions button { flex: 1; }
       .orders-toolbar { align-items: flex-start; flex-direction: column; }
       footer { align-items: flex-start; padding: 17px 5%; }
@@ -128,11 +130,14 @@
         <h2>Incoming orders</h2>
         <div class="orders-toolbar-actions">
           <button class="button secondary" type="button" id="refresh-orders">Refresh</button>
+          <button class="button" type="button" id="delete-all-orders">Delete all orders</button>
           <button class="button secondary" type="button" id="sign-out">Sign out</button>
         </div>
       </div>
       <p class="status-message" id="orders-message" role="status"></p>
       <div class="orders-list" id="orders-list" aria-live="polite"></div>
+      <div class="orders-toolbar"><h2>Completed orders</h2></div>
+      <div class="orders-list" id="completed-orders-list" aria-live="polite"></div>
     </section>
   </main>
 
@@ -156,8 +161,8 @@
     const passwordSuccess = document.querySelector("#password-success");
     const ordersApp = document.querySelector("#orders-app");
     const ordersList = document.querySelector("#orders-list");
+    const completedOrdersList = document.querySelector("#completed-orders-list");
     const ordersMessage = document.querySelector("#orders-message");
-    const orderById = new Map();
     let supabaseClient;
     let refreshTimer;
     let currentSession = null;
@@ -191,15 +196,16 @@
       const total = order.contains_unpriced_items
         ? `Estimated subtotal: $${(order.estimated_subtotal_cents / 100).toFixed(2)} + items to price`
         : `Estimated subtotal: $${(order.estimated_subtotal_cents / 100).toFixed(2)}`;
-      popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Pickup order</title><style>body{font:14px Arial,sans-serif;margin:24px;color:#111}h1{font-size:20px;margin:0 0 16px}p{margin:6px 0}ul{padding-left:20px;line-height:1.6}hr{border:0;border-top:1px solid #999;margin:16px 0}.total{font-weight:bold}</style></head><body><h1>AL RAYES - PICKUP ORDER</h1><p><strong>Order:</strong> ${escapeHtml(order.id)}</p><p><strong>Received:</strong> ${escapeHtml(new Date(order.created_at).toLocaleString())}</p><p><strong>Name:</strong> ${escapeHtml(order.customer_name)}</p><p><strong>Phone:</strong> ${escapeHtml(order.customer_phone)}</p><hr><ul>${items}</ul><hr><p class="total">${escapeHtml(total)}</p></body></html>`);
+      const note = order.special_note ? `<p class="note"><strong>Special note:</strong> ${escapeHtml(order.special_note)}</p>` : "";
+      popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Pickup order</title><style>body{font:14px Arial,sans-serif;margin:24px;color:#111}h1{font-size:20px;margin:0 0 16px}p{margin:6px 0}ul{padding-left:20px;line-height:1.6}hr{border:0;border-top:1px solid #999;margin:16px 0}.total{font-weight:bold}.note{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><h1>AL RAYES - PICKUP ORDER</h1><p><strong>Order:</strong> ${escapeHtml(order.id)}</p><p><strong>Received:</strong> ${escapeHtml(new Date(order.created_at).toLocaleString())}</p><p><strong>Name:</strong> ${escapeHtml(order.customer_name)}</p><p><strong>Phone:</strong> ${escapeHtml(order.customer_phone)}</p>${note}<hr><ul>${items}</ul><hr><p class="total">${escapeHtml(total)}</p></body></html>`);
       popup.document.close();
     }
 
     async function updateOrderStatus(order, status, select) {
       select.disabled = true;
-      const { error } = await supabaseClient.from("orders").update({ status }).eq("id", order.id);
+      const { data, error } = await supabaseClient.from("orders").update({ status }).eq("id", order.id).select("id").maybeSingle();
       select.disabled = false;
-      if (error) {
+      if (error || !data) {
         ordersMessage.textContent = "Could not update order status. Check staff access and try again.";
         select.value = order.status;
         return;
@@ -208,24 +214,80 @@
       await loadOrders();
     }
 
-    function renderOrders(orders) {
-      orderById.clear();
-      ordersList.replaceChildren();
+    async function deleteOrder(order, button) {
+      if (!window.confirm(`Permanently delete order ${order.id.slice(0, 8)}? This cannot be undone.`)) return;
+      button.disabled = true;
+      const { data, error } = await supabaseClient.from("orders")
+        .delete().eq("id", order.id).select("id").maybeSingle();
+      button.disabled = false;
+      if (error || !data) {
+        ordersMessage.textContent = "Could not delete the order. Check staff access and refresh.";
+        return;
+      }
+      if (await loadOrders()) {
+        ordersMessage.textContent = `Order ${order.id.slice(0, 8)} deleted.`;
+      }
+    }
+
+    async function deleteAllOrders(button) {
+      const confirmation = window.prompt("Permanently delete ALL incoming and completed orders, including orders not shown? This cannot be undone. Type DELETE to confirm.");
+      if (confirmation !== "DELETE") {
+        ordersMessage.textContent = "Delete all cancelled. No orders were deleted.";
+        return;
+      }
+      button.disabled = true;
+      const { count, error } = await supabaseClient.from("orders")
+        .delete({ count: "exact" }).not("id", "is", null);
+      button.disabled = false;
+      if (error || typeof count !== "number") {
+        ordersMessage.textContent = "Could not confirm all orders were deleted. Check staff access and refresh.";
+        return;
+      }
+      if (await loadOrders()) {
+        ordersMessage.textContent = count
+          ? `Deleted ${count} order${count === 1 ? "" : "s"}.`
+          : "No orders were deleted. There may be no orders, or this account may lack staff access.";
+      }
+    }
+
+    function whatsappUrl(phone) {
+      let digits = phone.replace(/\D/g, "");
+      const hasCountryCode = phone.trim().startsWith("+");
+      if (!hasCountryCode && digits.length === 10) digits = `1${digits}`;
+      if (digits.length < (hasCountryCode ? 8 : 11) || digits.length > 15 || digits.startsWith("0")) return null;
+      const message = encodeURIComponent("Hi, your pickup order from Al Rayes Meats & Eats is ready.");
+      return `https://wa.me/${digits}?text=${message}`;
+    }
+
+    function renderOrders(orders, list, emptyMessage) {
+      list.replaceChildren();
       if (!orders.length) {
-        ordersList.append(makeElement("p", "empty-state", "No orders yet."));
+        list.append(makeElement("p", "empty-state", emptyMessage));
         return;
       }
 
       for (const order of orders) {
-        orderById.set(order.id, order);
         const card = makeElement("article", "order-card");
         card.dataset.orderId = order.id;
         const content = makeElement("div");
         content.append(makeElement("h3", "", order.customer_name));
         const meta = makeElement("div", "order-card-meta");
-        meta.append(makeElement("span", "", order.customer_phone));
+        const whatsapp = whatsappUrl(order.customer_phone);
+        if (whatsapp) {
+          const phone = makeElement("a", "", `${order.customer_phone} (WhatsApp)`);
+          phone.href = whatsapp;
+          phone.target = "_blank";
+          phone.rel = "noopener noreferrer";
+          phone.setAttribute("aria-label", `Contact ${order.customer_name} on WhatsApp at ${order.customer_phone}`);
+          meta.append(phone);
+        } else {
+          meta.append(makeElement("span", "", `${order.customer_phone} (WhatsApp requires a full phone number)`));
+        }
         meta.append(makeElement("span", "", new Date(order.created_at).toLocaleString()));
         content.append(meta);
+        if (order.special_note) {
+          content.append(makeElement("p", "order-card-note", `Special note: ${order.special_note}`));
+        }
 
         const itemList = makeElement("ul", "order-card-items");
         for (const item of order.items || []) {
@@ -255,24 +317,30 @@
         print.type = "button";
         print.addEventListener("click", () => printOrder(order));
         actions.append(status, print);
+        const remove = makeElement("button", "button secondary", "Delete order");
+        remove.type = "button";
+        remove.addEventListener("click", () => deleteOrder(order, remove));
+        actions.append(remove);
         card.append(content, actions);
-        ordersList.append(card);
+        list.append(card);
       }
     }
 
     async function loadOrders() {
       ordersMessage.textContent = "Refreshing orders...";
-      const { data, error } = await supabaseClient
-        .from("orders")
-        .select("id, created_at, customer_name, customer_phone, items, estimated_subtotal_cents, contains_unpriced_items, status")
-        .order("created_at", { ascending: false })
-        .limit(100);
-      if (error) {
+      const columns = "id, created_at, customer_name, customer_phone, special_note, items, estimated_subtotal_cents, contains_unpriced_items, status";
+      const [incoming, completed] = await Promise.all([
+        supabaseClient.from("orders").select(columns).neq("status", "completed").order("created_at", { ascending: false }).limit(100),
+        supabaseClient.from("orders").select(columns).eq("status", "completed").order("created_at", { ascending: false }).limit(100)
+      ]);
+      if (incoming.error || completed.error) {
         ordersMessage.textContent = "Could not load orders. Verify this account is enrolled as staff.";
-        return;
+        return false;
       }
       ordersMessage.textContent = `Updated ${new Date().toLocaleTimeString()}.`;
-      renderOrders(data || []);
+      renderOrders(incoming.data, ordersList, "No incoming orders.");
+      renderOrders(completed.data, completedOrdersList, "No completed orders.");
+      return true;
     }
 
     function setSession(session) {
@@ -367,6 +435,7 @@
       });
 
       document.querySelector("#refresh-orders").addEventListener("click", loadOrders);
+      document.querySelector("#delete-all-orders").addEventListener("click", (event) => deleteAllOrders(event.currentTarget));
       document.querySelector("#sign-out").addEventListener("click", () => supabaseClient.auth.signOut());
     }
   </script>

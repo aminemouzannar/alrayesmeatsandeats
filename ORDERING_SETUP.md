@@ -44,8 +44,12 @@ The site now has a Supabase-backed order flow scaffold. Until a Supabase project
    on conflict do nothing;
    ```
 
-3. Publish the site and open `orders.html`. Staff sign in there to view new orders, update their status, and print an order.
+3. Publish the site and open `orders.html`. Staff can update order status, print orders, and contact customers through the WhatsApp phone link. US 10-digit numbers are given the +1 country code; other numbers should include their country code. WhatsApp opens a ready-for-pickup message for staff to review and send.
 4. In Supabase Authentication > URL Configuration, add the published `orders.html` URL to Redirect URLs (for example, `https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/orders.html`). After publishing the updated page, staff can enter their email and select **Send password reset email**, then follow the new link to set a password. Links sent from the Supabase dashboard use the configured Site URL instead and may not open the password form.
+
+Orders marked **Completed** move to a separate list; staff can change their status to move them back. Staff can permanently delete individual orders from either list after confirmation. **Delete all orders** removes all incoming and completed orders, including orders not displayed, after typing `DELETE` to confirm. Each list shows up to its 100 most recent orders. Apply the latest database migrations with `npx.cmd supabase db push` before using deletion; only staff can delete orders.
+
+Customers can add an optional special note of up to 500 characters, shown on the Order Desk and printed orders. Apply the latest database migrations and redeploy the `place-order` function before publishing the updated pages.
 
 ## Printing And Price Notes
 

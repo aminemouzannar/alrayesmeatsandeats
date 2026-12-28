@@ -33,6 +33,10 @@ Deno.serve(async (request) => {
 
   const customerName = typeof body.customerName === "string" ? body.customerName.trim() : "";
   const customerPhone = typeof body.customerPhone === "string" ? body.customerPhone.trim() : "";
+  if (body.specialNote !== undefined && typeof body.specialNote !== "string") {
+    return respond(400, { error: "Special note must be text." });
+  }
+  const specialNote = typeof body.specialNote === "string" ? body.specialNote.trim() : "";
   const rawItems = Array.isArray(body.items) ? body.items : [];
 
   if (customerName.length < 1 || customerName.length > 80) {
@@ -41,6 +45,7 @@ Deno.serve(async (request) => {
   if (!/^[+0-9()\-\s]{7,25}$/.test(customerPhone)) {
     return respond(400, { error: "Enter a valid phone number." });
   }
+  if (specialNote.length > 500) return respond(400, { error: "Special note must be 500 characters or fewer." });
   if (rawItems.length < 1 || rawItems.length > 100) {
     return respond(400, { error: "Choose between 1 and 100 menu options." });
   }
@@ -98,6 +103,7 @@ Deno.serve(async (request) => {
     .insert({
       customer_name: customerName,
       customer_phone: customerPhone,
+      special_note: specialNote || null,
       items,
       estimated_subtotal_cents: subtotalCents,
       contains_unpriced_items: containsUnpricedItems
@@ -106,5 +112,5 @@ Deno.serve(async (request) => {
     .single();
 
   if (error) return respond(500, { error: "Could not save your order. Please try again or call the restaurant." });
-  return respond(201, { orderId: data.id, createdAt: data.created_at, status: data.status });
+  return respond(201, { orderId: data.id, createdAt: data.created_at, status: data.status, specialNoteSaved: true });
 });

@@ -47,10 +47,12 @@
     .menu-categories { display: grid; gap: 8px; }
     .menu-category { border-top: 1px solid var(--line); }
     .menu-category:last-child { border-bottom: 1px solid var(--line); }
-    .menu-category summary { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+    .menu-category summary { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; cursor: pointer; list-style: none; }
     .menu-category summary::-webkit-details-marker { display: none; }
-    .category-title { font-family: var(--display); font-size: 25px; font-weight: 500; text-transform: uppercase; }
-    .category-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
+    .category-heading { display: flex; min-width: 0; align-items: center; gap: 12px; }
+    .category-title { min-width: 0; font-family: var(--display); font-size: 25px; font-weight: 500; overflow-wrap: anywhere; text-transform: uppercase; }
+    .category-image { width: 90px; height: 60px; flex: 0 0 auto; object-fit: cover; }
+    .category-meta { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
     .category-toggle { color: var(--red); font-size: 20px; }
     .menu-category[open] .category-toggle { transform: rotate(45deg); }
     .category-note { margin: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
@@ -72,9 +74,10 @@
     .order-panel { max-width: 760px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
     .order-panel h2 { margin-bottom: 8px; font-family: var(--display); font-size: 29px; font-weight: 500; text-transform: uppercase; }
     .order-summary { min-height: 45px; margin-bottom: 18px; padding: 12px 14px; background: var(--white); font-size: 12px; line-height: 1.7; white-space: pre-line; }
-    .order-form { display: flex; max-width: 600px; align-items: end; gap: 12px; }
-    .order-field { display: grid; flex: 1 1 220px; gap: 6px; font-size: 11px; font-weight: 700; }
-    .order-field input { width: 100%; min-height: 45px; padding: 10px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 13px var(--body); }
+    .order-form { display: flex; max-width: 900px; align-items: end; gap: 12px; }
+    .order-field { display: grid; min-width: 0; flex: 1 1 180px; gap: 6px; font-size: 11px; font-weight: 700; }
+    .order-field input, .order-field textarea { width: 100%; min-height: 45px; padding: 10px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 13px var(--body); }
+    .order-field textarea { resize: vertical; }
     .button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid var(--red); background: var(--red); color: white; font: 700 11px var(--body); text-decoration: none; cursor: pointer; transition: background 160ms ease, border-color 160ms ease; }
     .button:hover { border-color: var(--red-dark); background: var(--red-dark); }
     .button:disabled { border-color: var(--line); background: var(--line); color: var(--muted); cursor: not-allowed; }
@@ -100,6 +103,8 @@
       .nav-links .nav-order { padding: 10px 11px; }
       main { min-height: calc(100vh - 190px); padding: 38px 5% 52px; }
       .category-title { font-size: 21px; }
+      .category-heading { gap: 8px; }
+      .category-image { width: 70px; height: 52px; }
       .category-products { grid-template-columns: 1fr; }
       .cart-dock { margin-right: -5%; margin-left: -5%; padding-right: 5%; padding-left: 5%; }
       .order-form { align-items: stretch; flex-direction: column; }
@@ -150,6 +155,9 @@
         <label class="order-field" for="customer-phone">Phone number
           <input id="customer-phone" name="customerPhone" type="tel" autocomplete="tel" inputmode="tel" required>
         </label>
+        <label class="order-field" for="special-note">Special note (optional)
+          <textarea id="special-note" name="specialNote" rows="1" maxlength="500" placeholder="Allergies or special requests"></textarea>
+        </label>
         <button class="button" type="submit" data-prepare-order disabled>Prepare text order</button>
       </form>
       <a class="button order-sms-link" data-send-order hidden>Open text message</a>
@@ -180,6 +188,20 @@
     const orderForm = document.querySelector("#order-form");
     const config = window.AL_RAYES_CONFIG || {};
     const onlineOrdersEnabled = Boolean(config.supabaseUrl && config.supabaseAnonKey);
+    const categoryImages = {
+      "Sides / Appetizers": "menu-hummus.jpg",
+      "Burgers": "menu-beef-burger.jpg",
+      "Grill": "menu-grill.jpg",
+      "Sandwiches": "menu-chicken-wrap.jpg",
+      "Araayes": "menu-araayes.jpg",
+      "Mana’eesh": "menu-zaatar.jpg",
+      "Mixed Mana’eesh": "menu-zaatar.jpg",
+      "Mini Pies": "menu-mini-pies.jpg",
+      "Mana’eesh by the Dozen": "menu-zaatar.jpg",
+      "Croissants": "menu-croissants.jpg",
+      "Calzones": "menu-calzones.jpg",
+      "Pizza": "menu-pizza.jpg"
+    };
 
     if (onlineOrdersEnabled) {
       prepareOrderButton.textContent = "Place pickup order";
@@ -194,12 +216,24 @@
       window.alRayesMenu.forEach((category, categoryIndex) => {
         const details = document.createElement("details");
         details.className = "menu-category";
-        details.open = categoryIndex === 0;
+        details.open = true;
 
         const summary = document.createElement("summary");
+        const heading = document.createElement("span");
+        heading.className = "category-heading";
         const title = document.createElement("span");
         title.className = "category-title";
         title.textContent = category.category;
+        heading.append(title);
+        const imageFile = categoryImages[category.category];
+        if (imageFile) {
+          const image = document.createElement("img");
+          image.className = "category-image";
+          image.src = `assets/${imageFile}`;
+          image.alt = "";
+          image.loading = "lazy";
+          heading.append(image);
+        }
         const meta = document.createElement("span");
         meta.className = "category-meta";
         const itemCount = document.createElement("span");
@@ -209,7 +243,7 @@
         toggle.setAttribute("aria-hidden", "true");
         toggle.textContent = "+";
         meta.append(itemCount, toggle);
-        summary.append(title, meta);
+        summary.append(heading, meta);
         details.append(summary);
 
         if (category.note) {
@@ -329,6 +363,7 @@
       event.preventDefault();
       const name = document.querySelector("#customer-name").value.trim();
       const phone = document.querySelector("#customer-phone").value.trim();
+      const specialNote = document.querySelector("#special-note").value.trim();
       const items = selectedItems();
       if (!orderForm.reportValidity() || !name || !phone || !items.length) return;
       const subtotal = items.reduce((total, item) => total + (item.price || 0) * item.quantity, 0);
@@ -337,7 +372,7 @@
       lines.push(hasUnpricedItems && subtotal === 0
         ? "Subtotal: price to confirm"
         : `Estimated subtotal: ${formatPrice(subtotal)}${hasUnpricedItems ? " plus items to price" : ""}`);
-      const message = `Hi Al Rayes, this is ${name}. My phone number is ${phone}. I would like to place a pickup order:\n${lines.join("\n")}\nPlease confirm the total and pickup time.`;
+      const message = `Hi Al Rayes, this is ${name}. My phone number is ${phone}. I would like to place a pickup order:\n${lines.join("\n")}${specialNote ? `\nSpecial note: ${specialNote}` : ""}\nPlease confirm the total and pickup time.`;
 
       if (onlineOrdersEnabled) {
         prepareOrderButton.disabled = true;
@@ -352,6 +387,7 @@
             body: JSON.stringify({
               customerName: name,
               customerPhone: phone,
+              specialNote,
               website: orderForm.elements.website.value,
               items: items.map(item => ({
                 category: item.category,
@@ -364,7 +400,7 @@
           });
           const result = await response.json();
           if (!response.ok) throw new Error(result.error || "Order submission failed.");
-          orderResult.textContent = `Order sent to the restaurant. Reference: ${result.orderId.slice(0, 8)}. Staff will confirm your pickup details.`;
+          orderResult.textContent = `Order sent to the restaurant. Reference: ${result.orderId.slice(0, 8)}. Staff will confirm your pickup details.${specialNote && result.specialNoteSaved !== true ? " Your special note was not saved. Please contact the restaurant with your request." : ""}`;
           orderResult.hidden = false;
           prepareOrderButton.textContent = "Order submitted";
           return;
