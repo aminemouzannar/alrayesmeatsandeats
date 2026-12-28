@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e8">
+  <meta name="description" content="Choose drinks and prepare a pickup order from Al Rayes Meats & Eats in Garden City, Michigan.">
+  <title>Menu | Al Rayes Meats &amp; Eats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2e8;
+      --ink: #1d211b;
+      --muted: #696c62;
+      --red: #bd3828;
+      --red-dark: #922d22;
+      --green: #31583d;
+      --line: #d8d4c8;
+      --white: #fffdf7;
+      --display: "Oswald", Impact, sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .ribbon { display: flex; min-height: 31px; align-items: center; justify-content: center; padding: 6px 16px; background: var(--green); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-align: center; text-transform: uppercase; }
+    .site-header { display: flex; max-width: 1320px; min-height: 82px; align-items: center; justify-content: space-between; gap: 18px; margin: auto; padding: 12px 5.5%; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-logo { display: block; width: 60px; height: 60px; flex: 0 0 auto; border: 2px solid var(--red); border-radius: 50%; background: #42120f; object-fit: cover; }
+    .brand-name { font-family: var(--display); font-size: 19px; line-height: 1.05; text-transform: uppercase; }
+    .brand-name span { display: block; color: var(--red); font-size: 13px; letter-spacing: 1.8px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { font-size: 12px; font-weight: 700; text-decoration: none; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-links .nav-order { padding: 12px 17px; border: 1px solid var(--red); background: var(--red); color: white; transition: background 160ms ease; }
+    .nav-links .nav-order:hover { background: var(--red-dark); color: white; }
+    main { max-width: 1320px; min-height: calc(100vh - 220px); margin: auto; padding: 54px 5.5% 72px; }
+    .menu-intro { max-width: 690px; margin-bottom: 30px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .eyebrow::before { width: 28px; height: 2px; background: var(--red); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 10px; font-family: var(--display); font-size: clamp(48px, 7vw, 78px); font-weight: 600; line-height: .98; text-transform: uppercase; }
+    .menu-intro p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .menu-categories { display: grid; gap: 8px; }
+    .menu-category { border-top: 1px solid var(--line); }
+    .menu-category:last-child { border-bottom: 1px solid var(--line); }
+    .menu-category summary { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+    .menu-category summary::-webkit-details-marker { display: none; }
+    .category-title { font-family: var(--display); font-size: 25px; font-weight: 500; text-transform: uppercase; }
+    .category-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
+    .category-toggle { color: var(--red); font-size: 20px; }
+    .menu-category[open] .category-toggle { transform: rotate(45deg); }
+    .category-note { margin: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .category-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; padding-bottom: 14px; }
+    .menu-product { min-width: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+    .product-name { margin-bottom: 3px; font-size: 12px; font-weight: 700; }
+    .product-description { margin: 0 0 7px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .price-options { display: grid; gap: 4px; }
+    .price-option { display: grid; grid-template-columns: minmax(90px, 1fr) auto auto; align-items: center; gap: 8px; min-height: 32px; }
+    .price-label { color: var(--muted); font-size: 10px; }
+    .price-value { min-width: 58px; font-size: 11px; font-weight: 700; text-align: right; }
+    .quantity-control { display: flex; align-items: center; gap: 5px; }
+    .quantity-control button { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 17px; cursor: pointer; }
+    .quantity-control button:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+    .quantity-control button:disabled { color: #a7a69e; cursor: not-allowed; }
+    .quantity-value { min-width: 16px; font-size: 12px; font-weight: 700; text-align: center; }
+    .cart-dock { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px -5.5% 0; padding: 12px 5.5%; border-top: 1px solid var(--line); background: var(--paper); }
+    .cart-dock p { margin: 0; color: var(--muted); font-size: 11px; }
+    .order-panel { max-width: 760px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .order-panel h2 { margin-bottom: 8px; font-family: var(--display); font-size: 29px; font-weight: 500; text-transform: uppercase; }
+    .order-summary { min-height: 45px; margin-bottom: 18px; padding: 12px 14px; background: var(--white); font-size: 12px; line-height: 1.7; white-space: pre-line; }
+    .order-form { display: flex; max-width: 600px; align-items: end; gap: 12px; }
+    .order-field { display: grid; flex: 1 1 220px; gap: 6px; font-size: 11px; font-weight: 700; }
+    .order-field input { width: 100%; min-height: 45px; padding: 10px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 13px var(--body); }
+    .button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid var(--red); background: var(--red); color: white; font: 700 11px var(--body); text-decoration: none; cursor: pointer; transition: background 160ms ease, border-color 160ms ease; }
+    .button:hover { border-color: var(--red-dark); background: var(--red-dark); }
+    .button:disabled { border-color: var(--line); background: var(--line); color: var(--muted); cursor: not-allowed; }
+    .order-sms-link { margin-top: 12px; }
+    .order-sms-link[hidden] { display: none; }
+    .order-note { max-width: 600px; margin: 13px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .order-result { margin: 12px 0 0; padding: 12px; border-left: 3px solid var(--green); background: var(--white); font-size: 12px; line-height: 1.6; }
+    .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 5.5%; background: var(--ink); color: #f8f5ec; }
+    .site-footer .brand-logo { width: 48px; height: 48px; }
+    .site-footer .brand-name { font-size: 16px; }
+    .site-footer .brand-name span { color: #e16750; font-size: 11px; }
+    .footer-note { color: #bec0b7; font-size: 10px; line-height: 1.6; text-align: right; }
+    @media (max-width: 600px) {
+      .ribbon { font-size: 9px; letter-spacing: 1.5px; }
+      .site-header { min-height: 67px; padding: 10px 5%; }
+      .brand-logo { width: 50px; height: 50px; }
+      .brand-name { font-size: 17px; }
+      .brand-name span { font-size: 11px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 10px; }
+      .nav-links a[href="#order-form"] { display: none; }
+      .nav-links .nav-order { padding: 10px 11px; }
+      main { min-height: calc(100vh - 190px); padding: 38px 5% 52px; }
+      .category-title { font-size: 21px; }
+      .category-products { grid-template-columns: 1fr; }
+      .cart-dock { margin-right: -5%; margin-left: -5%; padding-right: 5%; padding-left: 5%; }
+      .order-form { align-items: stretch; flex-direction: column; }
+      .order-field { flex-basis: auto; }
+      .order-form .button { width: 100%; }
+      .site-footer { align-items: flex-start; padding: 18px 5%; }
+      .footer-note { max-width: 150px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="ribbon">Bakery <span aria-hidden="true">&bull;</span> Meat Market <span aria-hidden="true">&bull;</span> BBQ <span aria-hidden="true">&bull;</span> Garden City, Michigan</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Al Rayes Meats and Eats home">
+      <img class="brand-logo" src="assets/al-rayes-logo.svg" alt="">
+      <span class="brand-name">Al Rayes<span>Meats &amp; Eats</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#visit">Find us</a>
+      <a class="nav-order" href="#order-form">Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="menu-intro" aria-labelledby="menu-title">
+      <div class="eyebrow">Full menu</div>
+      <h1 id="menu-title">Menu</h1>
+      <p>Choose from our menu, add your name, and prepare a pickup order for Al Rayes.</p>
+    </section>
+
+    <div class="menu-categories" id="menu-categories" aria-label="Full menu"></div>
+
+    <div class="cart-dock">
+      <p data-cart-summary aria-live="polite">Your order is empty.</p>
+      <button class="button" type="button" data-review-order disabled>Review order</button>
+    </div>
+
+    <section class="order-panel" id="order-panel" aria-labelledby="order-title">
+      <h2 id="order-title">Your pickup order</h2>
+      <p class="order-summary" data-order-summary aria-live="polite">Select items to start your order.</p>
+      <form class="order-form" id="order-form">
+        <label class="honeypot" aria-hidden="true" for="website">Leave blank<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="order-field" for="customer-name">Your name
+          <input id="customer-name" name="customerName" autocomplete="name" required>
+        </label>
+        <label class="order-field" for="customer-phone">Phone number
+          <input id="customer-phone" name="customerPhone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <button class="button" type="submit" data-prepare-order disabled>Prepare text order</button>
+      </form>
+      <a class="button order-sms-link" data-send-order hidden>Open text message</a>
+      <p class="order-result" data-order-result role="status" hidden></p>
+      <p class="order-note" data-order-note>Your text includes the selected items and listed prices. For items marked “Ask for price,” the restaurant will confirm the amount. Tap Send in your messaging app to place the order.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html" aria-label="Al Rayes Meats and Eats home">
+      <img class="brand-logo" src="assets/al-rayes-logo.svg" alt="">
+      <span class="brand-name">Al Rayes<span>Meats &amp; Eats</span></span>
+    </a>
+    <div class="footer-note">AL RAYES Meats &amp; Eats<br>251 Inkster Rd, Garden City, MI 48135<br><a href="tel:+17347447541" style="color:inherit">734-744-7541</a></div>
+  </footer>
+
+  <script src="assets/backend-config.js"></script>
+  <script src="assets/menu-data.js"></script>
+  <script>
+    const selections = new Map();
+    const optionById = new Map();
+    const menuContainer = document.querySelector("#menu-categories");
+    const orderSummary = document.querySelector("[data-order-summary]");
+    const prepareOrderButton = document.querySelector("[data-prepare-order]");
+    const sendOrderLink = document.querySelector("[data-send-order]");
+    const orderResult = document.querySelector("[data-order-result]");
+    const orderNote = document.querySelector("[data-order-note]");
+    const orderForm = document.querySelector("#order-form");
+    const config = window.AL_RAYES_CONFIG || {};
+    const onlineOrdersEnabled = Boolean(config.supabaseUrl && config.supabaseAnonKey);
+
+    if (onlineOrdersEnabled) {
+      prepareOrderButton.textContent = "Place pickup order";
+      orderNote.textContent = "Submitting sends the order directly to the restaurant. They will confirm availability, prices for unpriced items, and pickup time. No online payment is collected.";
+    }
+
+    function formatPrice(price) {
+      return price === null ? "Ask for price" : `$${price.toFixed(2)}`;
+    }
+
+    function renderMenu() {
+      window.alRayesMenu.forEach((category, categoryIndex) => {
+        const details = document.createElement("details");
+        details.className = "menu-category";
+        details.open = categoryIndex === 0;
+
+        const summary = document.createElement("summary");
+        const title = document.createElement("span");
+        title.className = "category-title";
+        title.textContent = category.category;
+        const meta = document.createElement("span");
+        meta.className = "category-meta";
+        const itemCount = document.createElement("span");
+        itemCount.textContent = `${category.items.length} items`;
+        const toggle = document.createElement("span");
+        toggle.className = "category-toggle";
+        toggle.setAttribute("aria-hidden", "true");
+        toggle.textContent = "+";
+        meta.append(itemCount, toggle);
+        summary.append(title, meta);
+        details.append(summary);
+
+        if (category.note) {
+          const note = document.createElement("p");
+          note.className = "category-note";
+          note.textContent = category.note;
+          details.append(note);
+        }
+
+        const products = document.createElement("div");
+        products.className = "category-products";
+        category.items.forEach((item, itemIndex) => {
+          const product = document.createElement("article");
+          product.className = "menu-product";
+          const productName = document.createElement("h3");
+          productName.className = "product-name";
+          productName.textContent = item.name;
+          product.append(productName);
+
+          if (item.description) {
+            const description = document.createElement("p");
+            description.className = "product-description";
+            description.textContent = item.description;
+            product.append(description);
+          }
+
+          const priceOptions = document.createElement("div");
+          priceOptions.className = "price-options";
+          item.options.forEach((option, optionIndex) => {
+            const id = `${categoryIndex}-${itemIndex}-${optionIndex}`;
+            const row = document.createElement("div");
+            row.className = "price-option";
+            const label = document.createElement("span");
+            label.className = "price-label";
+            label.textContent = option.label;
+            const price = document.createElement("span");
+            price.className = "price-value";
+            price.textContent = formatPrice(option.price);
+            const controls = document.createElement("span");
+            controls.className = "quantity-control";
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "−";
+            remove.disabled = true;
+            remove.setAttribute("aria-label", `Remove one ${item.name}, ${option.label}`);
+            remove.dataset.cartChange = id;
+            remove.dataset.delta = "-1";
+            const quantity = document.createElement("output");
+            quantity.className = "quantity-value";
+            quantity.textContent = "0";
+            quantity.setAttribute("aria-label", `${item.name}, ${option.label} quantity`);
+            quantity.dataset.quantity = id;
+            const add = document.createElement("button");
+            add.type = "button";
+            add.textContent = "+";
+            add.setAttribute("aria-label", `Add one ${item.name}, ${option.label}`);
+            add.dataset.cartChange = id;
+            add.dataset.delta = "1";
+            controls.append(remove, quantity, add);
+            row.append(label, price, controls);
+            priceOptions.append(row);
+            optionById.set(id, { category: category.category, name: item.name, description: item.description || "", label: option.label, price: option.price });
+          });
+          product.append(priceOptions);
+          products.append(product);
+        });
+        details.append(products);
+        menuContainer.append(details);
+      });
+
+      menuContainer.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-cart-change]");
+        if (!button) return;
+        const id = button.dataset.cartChange;
+        const nextQuantity = Math.max(0, (selections.get(id) || 0) + Number(button.dataset.delta));
+        if (nextQuantity) selections.set(id, nextQuantity);
+        else selections.delete(id);
+        updateOrder();
+      });
+    }
+
+    function selectedItems() {
+      return [...selections.entries()].map(([id, quantity]) => ({ ...optionById.get(id), quantity }));
+    }
+
+    function updateOrder() {
+      const items = selectedItems();
+      const count = items.reduce((total, item) => total + item.quantity, 0);
+      document.querySelectorAll("[data-quantity]").forEach((output) => {
+        const quantity = selections.get(output.dataset.quantity) || 0;
+        output.textContent = quantity;
+        output.parentElement.querySelector('[data-delta="-1"]').disabled = quantity === 0;
+      });
+      const subtotal = items.reduce((total, item) => total + (item.price || 0) * item.quantity, 0);
+      const hasUnpricedItems = items.some(item => item.price === null);
+      const lines = items.map(item => `${item.quantity} x ${item.name} (${item.label}) — ${item.price === null ? "price to confirm" : `${formatPrice(item.price)} each`}`);
+      if (count) lines.push(hasUnpricedItems && subtotal === 0
+        ? "Subtotal: price to confirm"
+        : `Estimated subtotal: ${formatPrice(subtotal)}${hasUnpricedItems ? " + items to price" : ""}`);
+      orderSummary.textContent = count ? lines.join("\n") : "Select items to start your order.";
+      document.querySelector("[data-cart-summary]").textContent = count
+        ? `${count} ${count === 1 ? "item" : "items"} · ${hasUnpricedItems && subtotal === 0 ? "Subtotal to confirm" : `Estimated subtotal ${formatPrice(subtotal)}${hasUnpricedItems ? " + unpriced items" : ""}`}`
+        : "Your order is empty.";
+      document.querySelector("[data-review-order]").disabled = count === 0;
+      prepareOrderButton.disabled = count === 0;
+      sendOrderLink.hidden = true;
+      sendOrderLink.removeAttribute("href");
+      orderResult.hidden = true;
+      orderResult.textContent = "";
+    }
+
+    document.querySelector("[data-review-order]").addEventListener("click", () => {
+      document.querySelector("#order-panel").scrollIntoView({ behavior: "smooth" });
+    });
+
+    orderForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = document.querySelector("#customer-name").value.trim();
+      const phone = document.querySelector("#customer-phone").value.trim();
+      const items = selectedItems();
+      if (!orderForm.reportValidity() || !name || !phone || !items.length) return;
+      const subtotal = items.reduce((total, item) => total + (item.price || 0) * item.quantity, 0);
+      const hasUnpricedItems = items.some(item => item.price === null);
+      const lines = items.map(item => `${item.quantity} x ${item.name} (${item.label}) - ${item.price === null ? "price to confirm" : formatPrice(item.price)}`);
+      lines.push(hasUnpricedItems && subtotal === 0
+        ? "Subtotal: price to confirm"
+        : `Estimated subtotal: ${formatPrice(subtotal)}${hasUnpricedItems ? " plus items to price" : ""}`);
+      const message = `Hi Al Rayes, this is ${name}. My phone number is ${phone}. I would like to place a pickup order:\n${lines.join("\n")}\nPlease confirm the total and pickup time.`;
+
+      if (onlineOrdersEnabled) {
+        prepareOrderButton.disabled = true;
+        prepareOrderButton.textContent = "Sending order...";
+        try {
+          const response = await fetch(`${config.supabaseUrl.replace(/\/$/, "")}/functions/v1/place-order`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: config.supabaseAnonKey
+            },
+            body: JSON.stringify({
+              customerName: name,
+              customerPhone: phone,
+              website: orderForm.elements.website.value,
+              items: items.map(item => ({
+                category: item.category,
+                name: item.name,
+                option: item.label,
+                quantity: item.quantity,
+                unit_price_cents: item.price === null ? null : Math.round(item.price * 100)
+              }))
+            })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Order submission failed.");
+          orderResult.textContent = `Order sent to the restaurant. Reference: ${result.orderId.slice(0, 8)}. Staff will confirm your pickup details.`;
+          orderResult.hidden = false;
+          prepareOrderButton.textContent = "Order submitted";
+          return;
+        } catch (error) {
+          orderResult.textContent = `${error.message} You can send the order by text instead.`;
+          orderResult.hidden = false;
+          sendOrderLink.href = `sms:+17347447541?body=${encodeURIComponent(message)}`;
+          sendOrderLink.hidden = false;
+          sendOrderLink.focus();
+        } finally {
+          if (prepareOrderButton.textContent === "Sending order...") {
+            prepareOrderButton.textContent = "Place pickup order";
+            prepareOrderButton.disabled = false;
+          }
+        }
+        return;
+      }
+
+      sendOrderLink.href = `sms:+17347447541?body=${encodeURIComponent(message)}`;
+      sendOrderLink.hidden = false;
+      sendOrderLink.focus();
+    });
+
+    renderMenu();
+    updateOrder();
+  </script>
+</body>
+</html>

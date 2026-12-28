@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2e8">
-  <meta name="description" content="Al Rayes Meats And Eats: bakery, meat market, and BBQ in Garden City, Michigan. Visit us at 251 Inkster Rd.">
+  <meta name="description" content="AL RAYES Meats & Eats: bakery, meat market, and BBQ at 251 Inkster Rd, Garden City, MI 48135.">
   <title>Al Rayes Meats &amp; Eats | Garden City, MI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -296,50 +296,6 @@
     .site-footer .brand-name span { color: #e16750; font-size: 11px; }
     .footer-note { color: #bec0b7; font-size: 10px; text-align: right; }
 
-    .order-dialog {
-      width: min(92vw, 470px);
-      max-width: 470px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-    }
-    .order-dialog::backdrop { background: rgb(20 24 19 / 62%); backdrop-filter: blur(3px); }
-    .order-dialog-inner { padding: 28px; background: var(--paper); }
-    .order-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
-    .order-dialog-header .eyebrow { margin-bottom: 14px; }
-    .order-dialog h2 { margin-bottom: 8px; font-size: 42px; }
-    .order-dialog-copy { margin-bottom: 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .dialog-close {
-      display: grid;
-      width: 36px;
-      height: 36px;
-      flex: 0 0 auto;
-      place-items: center;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      font-size: 21px;
-      cursor: pointer;
-    }
-    .order-options { display: grid; gap: 10px; }
-    .order-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 15px 16px;
-      border: 1px solid var(--line);
-      background: var(--white);
-      text-decoration: none;
-      transition: border-color 160ms ease, transform 160ms ease;
-    }
-    .order-option:hover { transform: translateY(-1px); border-color: var(--red); }
-    .order-option strong { display: block; margin-bottom: 3px; font-family: var(--display); font-size: 22px; font-weight: 500; text-transform: uppercase; }
-    .order-option small { color: var(--muted); font-size: 11px; }
-    .order-option-arrow { color: var(--red); font-size: 21px; }
-    .order-note { margin: 16px 0 0; color: var(--muted); font-size: 10px; }
-
     .reviews { padding: 66px 5.5%; background: var(--green); color: var(--white); }
     .reviews-inner {
       display: grid;
@@ -386,6 +342,8 @@
       .hero-copy { padding-top: 0; }
       h1 { max-width: 430px; font-size: clamp(56px, 10vw, 72px); }
       .hero-photo { min-height: 360px; margin-left: 14px; }
+      .menu-items { grid-template-columns: 1fr; }
+      .menu-order { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 600px) {
       .ribbon { min-height: 29px; font-size: 9px; letter-spacing: 1.5px; }
@@ -395,7 +353,7 @@
       .brand-name span { font-size: 11px; }
       .nav-links { gap: 14px; }
       .nav-links a { font-size: 10px; }
-      .nav-links a:first-child { display: none; }
+      .nav-links a[href="#visit"] { display: none; }
       .nav-links .nav-order { padding: 9px 11px; font-size: 10px; }
       .hero { grid-template-columns: 1fr; gap: 22px; padding: 4px 5% 38px; }
       .hero-copy { padding-top: 0; }
@@ -444,9 +402,10 @@
       <span class="brand-name">Al Rayes<span>Meats &amp; Eats</span></span>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#favorites">What we do</a>
+      <a href="menu.html">Menu</a>
       <a href="#visit">Find us</a>
-      <button class="nav-order" type="button" data-open-order>Order now</button>
+      <a href="orders.html">Staff sign in</a>
+      <a class="nav-order" href="menu.html">Order now</a>
     </nav>
   </header>
 
@@ -457,8 +416,9 @@
         <h1 id="hero-title"><span class="hero-title-line">Good meat.</span><span class="hero-title-line">Better <span>bread.</span></span></h1>
         <p>From a bakery-fresh manousha to something for the grill, find your next favorite at Al Rayes.</p>
         <div class="actions">
-          <a class="button" href="https://maps.google.com/?q=251+Inkster+Rd,+Garden+City,+MI" target="_blank" rel="noopener noreferrer">Come on in <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="button" href="https://maps.google.com/?q=AL+RAYES+Meats+%26+Eats,+251+Inkster+Rd,+Garden+City,+MI+48135" target="_blank" rel="noopener noreferrer">Location <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="button secondary" href="tel:+17347447541">Call 734-744-7541</a>
+          <a class="button" href="menu.html#menu-categories">Place a pickup order</a>
         </div>
       </div>
       <div class="hero-photo">
@@ -497,18 +457,6 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="signature-title">
-      <div class="signature">
-        <div class="signature-image"><a class="social-photo" href="https://www.instagram.com/reel/DgVnF60vGrM/?hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/instagram-manousha.jpg" alt="Freshly baked manousha from Al Rayes" loading="lazy"></a></div>
-        <div class="signature-copy">
-          <div class="eyebrow">A local favorite</div>
-          <h2 id="signature-title">Meet the Titanic Manousha.</h2>
-          <p>It has a name that says it all. Come by and find out why this one has a place on the Al Rayes menu.</p>
-          <a class="button" href="https://www.instagram.com/alrayesmeatsandeats/?hl=en" target="_blank" rel="noopener noreferrer">See what's fresh <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-    </section>
-
     <section class="section visit" id="visit" aria-labelledby="visit-title">
       <div class="visit-copy">
         <div class="eyebrow">A good place to find</div>
@@ -516,10 +464,10 @@
         <p>Come in, say hello, and see what’s fresh. We’re right on Inkster Road.</p>
         <div class="address-block">
           <span class="address-mark" aria-hidden="true">&#9679;</span>
-          <div><strong>Al Rayes Meats And Eats</strong><span>251 Inkster Rd<br>Garden City, MI</span></div>
+          <div><strong>AL RAYES Meats &amp; Eats</strong><span>251 Inkster Rd<br>Garden City, MI 48135</span></div>
         </div>
         <div class="actions">
-          <a class="button" href="https://maps.google.com/?q=251+Inkster+Rd,+Garden+City,+MI" target="_blank" rel="noopener noreferrer">Get directions <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="button" href="https://maps.google.com/?q=AL+RAYES+Meats+%26+Eats,+251+Inkster+Rd,+Garden+City,+MI+48135" target="_blank" rel="noopener noreferrer">Get directions <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="button secondary" href="tel:+17347447541">734-744-7541</a>
         </div>
         <div class="visit-socials" aria-label="Follow Al Rayes">
@@ -527,8 +475,8 @@
           <a href="https://www.tiktok.com/@alrayesmeatsandeats" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
-      <div class="map-panel" aria-label="Map showing Al Rayes Meats And Eats in Garden City, Michigan">
-        <iframe title="Map to Al Rayes Meats And Eats, 251 Inkster Road, Garden City" src="https://maps.google.com/maps?q=251%20Inkster%20Rd%2C%20Garden%20City%2C%20MI&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-panel" aria-label="Map showing AL RAYES Meats &amp; Eats at 251 Inkster Rd, Garden City, MI 48135">
+        <iframe title="Map to AL RAYES Meats &amp; Eats, 251 Inkster Rd, Garden City, MI 48135" src="https://maps.google.com/maps?q=AL%20RAYES%20Meats%20%26%20Eats%2C%20251%20Inkster%20Rd%2C%20Garden%20City%2C%20MI%2048135&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
 
@@ -551,42 +499,12 @@
     </section>
   </main>
 
-  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title">
-    <div class="order-dialog-inner">
-      <div class="order-dialog-header">
-        <div class="eyebrow">Al Rayes Meats &amp; Eats</div>
-        <button class="dialog-close" type="button" data-close-order aria-label="Close order options">&times;</button>
-      </div>
-      <h2 id="order-title">Pickup or delivery?</h2>
-      <p class="order-dialog-copy">Choose a service to see available ordering options.</p>
-      <div class="order-options">
-        <a class="order-option" href="https://www.doordash.com/store/al-rayes-meats-&amp;-eats---251-inkster-rd-garden-city-32878629/?utm_campaign=gpa&amp;pickup=true&amp;rwg_token=ALcMQYbmf0eiO1qyJAIdcq5b0mh1o6JZb7LPz5pL3J3ki8QpZAhdmRqEr63GbwyOfqUhiHHyllSN43KEDoc2vWeUPhSa0PhTdw%3D%3D" target="_blank" rel="noopener noreferrer">
-          <span><strong>DoorDash</strong><small>Pickup and delivery</small></span><span class="order-option-arrow" aria-hidden="true">&nearr;</span>
-        </a>
-        <a class="order-option" href="https://www.ubereats.com/store/al-rayes-meats-%26-eats-251-inkster-road/V4RBU5vLUAe2p58nmMvaOA?diningMode=PICKUP&amp;utm_campaign=CM2508147-search-free-nonbrand-google-pas_e_all_acq_Global&amp;utm_medium=search-free-nonbrand&amp;utm_source=google-pas&amp;rwg_token=ALcMQYY7AYqzuAw851IlgDrydIBRfVQFnfI4WhQEdc2cZHqP2VVaHa5K56O2WUSHza2xrYT0fD60-zJf-ZKW6VrJAulG6eFy9A%3D%3D" target="_blank" rel="noopener noreferrer">
-          <span><strong>Uber Eats</strong><small>Pickup and delivery</small></span><span class="order-option-arrow" aria-hidden="true">&nearr;</span>
-        </a>
-      </div>
-      <p class="order-note">Availability may vary by service and location.</p>
-    </div>
-  </dialog>
-
   <footer class="site-footer">
     <a class="brand" href="#home" aria-label="Al Rayes Meats and Eats home">
       <img class="brand-logo" src="assets/al-rayes-logo.svg" alt="">
       <span class="brand-name">Al Rayes<span>Meats &amp; Eats</span></span>
     </a>
-    <div class="footer-note">251 Inkster Rd, Garden City, MI<br><a href="tel:+17347447541" style="color:inherit">734-744-7541</a></div>
+    <div class="footer-note">AL RAYES Meats &amp; Eats<br>251 Inkster Rd, Garden City, MI 48135<br><a href="tel:+17347447541" style="color:inherit">734-744-7541</a></div>
   </footer>
-  <script>
-    const orderDialog = document.querySelector("#order-dialog");
-    document.querySelectorAll("[data-open-order]").forEach((button) => {
-      button.addEventListener("click", () => orderDialog.showModal());
-    });
-    document.querySelector("[data-close-order]").addEventListener("click", () => orderDialog.close());
-    orderDialog.addEventListener("click", (event) => {
-      if (event.target === orderDialog) orderDialog.close();
-    });
-  </script>
 </body>
 </html>

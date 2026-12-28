@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff Orders | Al Rayes Meats &amp; Eats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f2e8;
+      --ink: #1d211b;
+      --muted: #696c62;
+      --red: #bd3828;
+      --green: #31583d;
+      --line: #d8d4c8;
+      --white: #fffdf7;
+      --display: "Oswald", Impact, sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .ribbon { display: flex; min-height: 31px; align-items: center; justify-content: center; padding: 6px 16px; background: var(--green); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-align: center; text-transform: uppercase; }
+    .site-header { display: flex; max-width: 1320px; min-height: 82px; align-items: center; justify-content: space-between; gap: 18px; margin: auto; padding: 12px 5.5%; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-logo { display: block; width: 54px; height: 54px; flex: 0 0 auto; border: 2px solid var(--red); border-radius: 50%; background: #42120f; object-fit: cover; }
+    .brand-name { font-family: var(--display); font-size: 19px; line-height: 1.05; text-transform: uppercase; }
+    .brand-name span { display: block; color: var(--red); font-size: 13px; letter-spacing: 1.8px; }
+    .site-header nav { display: flex; gap: 18px; }
+    .site-header nav a { font-size: 11px; font-weight: 700; text-decoration: none; }
+    main { max-width: 1180px; min-height: calc(100vh - 180px); margin: auto; padding: 40px 5.5% 72px; }
+    .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-family: var(--display); font-size: 42px; font-weight: 500; text-transform: uppercase; }
+    .page-heading p { margin: 0 0 5px; color: var(--muted); font-size: 11px; }
+    .notice { margin: 16px 0; padding: 14px; border-left: 3px solid var(--red); background: var(--white); font-size: 12px; line-height: 1.6; }
+    .login-panel { max-width: 440px; padding: 22px; background: var(--white); }
+    .login-panel h2 { margin: 0 0 16px; font-family: var(--display); font-size: 25px; font-weight: 500; text-transform: uppercase; }
+    .field { display: grid; gap: 6px; margin-bottom: 12px; font-size: 11px; font-weight: 700; }
+    .field input { width: 100%; min-height: 42px; padding: 10px; border: 1px solid var(--line); background: white; color: var(--ink); font: 13px var(--body); }
+    .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid var(--red); background: var(--red); color: white; font: 700 11px var(--body); cursor: pointer; }
+    .button:hover { background: #922d22; }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button.secondary:hover { border-color: var(--ink); background: var(--ink); color: white; }
+    .button:disabled { border-color: var(--line); background: var(--line); color: var(--muted); cursor: not-allowed; }
+    .status-message { min-height: 22px; margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .orders-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 24px 0 12px; }
+    .orders-toolbar h2 { margin: 0; font-family: var(--display); font-size: 25px; font-weight: 500; text-transform: uppercase; }
+    .orders-toolbar-actions { display: flex; gap: 8px; }
+    .orders-list { display: grid; gap: 10px; }
+    .order-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 17px; border: 1px solid var(--line); background: var(--white); }
+    .order-card h3 { margin: 0 0 5px; font-family: var(--display); font-size: 21px; font-weight: 500; }
+    .order-card-meta { display: flex; flex-wrap: wrap; gap: 5px 14px; color: var(--muted); font-size: 10px; }
+    .order-card-items { margin: 12px 0; padding-left: 18px; font-size: 12px; line-height: 1.7; }
+    .order-card-total { font-size: 11px; font-weight: 700; }
+    .order-card-actions { display: flex; min-width: 132px; flex-direction: column; align-items: stretch; gap: 8px; }
+    .order-card-actions select { min-height: 38px; padding: 7px; border: 1px solid var(--line); background: white; color: var(--ink); font: 11px var(--body); }
+    .empty-state { padding: 24px; border: 1px dashed var(--line); color: var(--muted); font-size: 12px; text-align: center; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5.5%; background: var(--ink); color: #f8f5ec; }
+    footer .brand-logo { width: 42px; height: 42px; }
+    footer .brand-name { font-size: 15px; }
+    footer .brand-name span { color: #e16750; font-size: 10px; }
+    @media (max-width: 600px) {
+      .site-header { min-height: 68px; padding: 9px 5%; }
+      .brand-logo { width: 46px; height: 46px; }
+      .brand-name { font-size: 16px; }
+      .brand-name span { font-size: 10px; }
+      .site-header nav { gap: 10px; }
+      .site-header nav a { font-size: 10px; }
+      main { padding: 28px 5% 48px; }
+      .page-heading { align-items: flex-start; flex-direction: column; }
+      h1 { font-size: 36px; }
+      .order-card { grid-template-columns: 1fr; }
+      .order-card-actions { min-width: 0; flex-direction: row; }
+      .order-card-actions select, .order-card-actions button { flex: 1; }
+      .orders-toolbar { align-items: flex-start; flex-direction: column; }
+      footer { align-items: flex-start; padding: 17px 5%; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      .order-card[data-print-active="true"], .order-card[data-print-active="true"] * { visibility: visible !important; }
+      .order-card[data-print-active="true"] { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; }
+      .order-card-actions, .order-card-meta .no-print { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="ribbon">Al Rayes Meats &amp; Eats <span aria-hidden="true">&bull;</span> Staff orders</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Al Rayes Meats and Eats home">
+      <img class="brand-logo" src="assets/al-rayes-logo.svg" alt="">
+      <span class="brand-name">Al Rayes<span>Meats &amp; Eats</span></span>
+    </a>
+    <nav aria-label="Staff navigation"><a href="index.html">Home</a><a href="menu.html">Menu</a></nav>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <h1>Order desk</h1>
+      <p>New orders refresh automatically every 15 seconds.</p>
+    </div>
+    <p class="notice" id="setup-message" hidden>Connect this page to the restaurant’s Supabase project in <code>assets/backend-config.js</code> to enable staff sign-in and orders.</p>
+    <form class="login-panel" id="login-form" hidden>
+      <h2>Staff sign in</h2>
+      <label class="field" for="staff-email">Email<input id="staff-email" type="email" autocomplete="username" required></label>
+      <label class="field" for="staff-password">Password<input id="staff-password" type="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Sign in</button>
+      <p class="status-message" id="login-message" role="status"></p>
+    </form>
+
+    <section id="orders-app" hidden aria-label="Restaurant orders">
+      <div class="orders-toolbar">
+        <h2>Incoming orders</h2>
+        <div class="orders-toolbar-actions">
+          <button class="button secondary" type="button" id="refresh-orders">Refresh</button>
+          <button class="button secondary" type="button" id="sign-out">Sign out</button>
+        </div>
+      </div>
+      <p class="status-message" id="orders-message" role="status"></p>
+      <div class="orders-list" id="orders-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html" aria-label="Al Rayes Meats and Eats home">
+      <img class="brand-logo" src="assets/al-rayes-logo.svg" alt="">
+      <span class="brand-name">Al Rayes<span>Meats &amp; Eats</span></span>
+    </a>
+    <span>AL RAYES Meats &amp; Eats · 251 Inkster Rd, Garden City, MI 48135</span>
+  </footer>
+
+  <script src="assets/backend-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const config = window.AL_RAYES_CONFIG;
+    const setupMessage = document.querySelector("#setup-message");
+    const loginForm = document.querySelector("#login-form");
+    const loginMessage = document.querySelector("#login-message");
+    const ordersApp = document.querySelector("#orders-app");
+    const ordersList = document.querySelector("#orders-list");
+    const ordersMessage = document.querySelector("#orders-message");
+    const orderById = new Map();
+    let supabaseClient;
+    let refreshTimer;
+
+    function makeElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[character]);
+    }
+
+    function printOrder(order) {
+      const popup = window.open("", "_blank", "width=420,height=700");
+      if (!popup) {
+        ordersMessage.textContent = "Allow popups to print this order.";
+        return;
+      }
+      popup.addEventListener("load", () => {
+        popup.focus();
+        popup.print();
+      }, { once: true });
+      const items = (order.items || []).map(item => `<li>${item.quantity} x ${escapeHtml(item.name)} (${escapeHtml(item.option)})</li>`).join("");
+      const total = order.contains_unpriced_items
+        ? `Estimated subtotal: $${(order.estimated_subtotal_cents / 100).toFixed(2)} + items to price`
+        : `Estimated subtotal: $${(order.estimated_subtotal_cents / 100).toFixed(2)}`;
+      popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Pickup order</title><style>body{font:14px Arial,sans-serif;margin:24px;color:#111}h1{font-size:20px;margin:0 0 16px}p{margin:6px 0}ul{padding-left:20px;line-height:1.6}hr{border:0;border-top:1px solid #999;margin:16px 0}.total{font-weight:bold}</style></head><body><h1>AL RAYES - PICKUP ORDER</h1><p><strong>Order:</strong> ${escapeHtml(order.id)}</p><p><strong>Received:</strong> ${escapeHtml(new Date(order.created_at).toLocaleString())}</p><p><strong>Name:</strong> ${escapeHtml(order.customer_name)}</p><p><strong>Phone:</strong> ${escapeHtml(order.customer_phone)}</p><hr><ul>${items}</ul><hr><p class="total">${escapeHtml(total)}</p></body></html>`);
+      popup.document.close();
+    }
+
+    async function updateOrderStatus(order, status, select) {
+      select.disabled = true;
+      const { error } = await supabaseClient.from("orders").update({ status }).eq("id", order.id);
+      select.disabled = false;
+      if (error) {
+        ordersMessage.textContent = "Could not update order status. Check staff access and try again.";
+        select.value = order.status;
+        return;
+      }
+      ordersMessage.textContent = `Order ${order.id.slice(0, 8)} marked ${status}.`;
+      await loadOrders();
+    }
+
+    function renderOrders(orders) {
+      orderById.clear();
+      ordersList.replaceChildren();
+      if (!orders.length) {
+        ordersList.append(makeElement("p", "empty-state", "No orders yet."));
+        return;
+      }
+
+      for (const order of orders) {
+        orderById.set(order.id, order);
+        const card = makeElement("article", "order-card");
+        card.dataset.orderId = order.id;
+        const content = makeElement("div");
+        content.append(makeElement("h3", "", order.customer_name));
+        const meta = makeElement("div", "order-card-meta");
+        meta.append(makeElement("span", "", order.customer_phone));
+        meta.append(makeElement("span", "", new Date(order.created_at).toLocaleString()));
+        content.append(meta);
+
+        const itemList = makeElement("ul", "order-card-items");
+        for (const item of order.items || []) {
+          const label = item.unit_price_cents === null
+            ? `${item.quantity} x ${item.name} (${item.option}) - price to confirm`
+            : `${item.quantity} x ${item.name} (${item.option}) - $${(item.unit_price_cents / 100).toFixed(2)} each`;
+          itemList.append(makeElement("li", "", label));
+        }
+        content.append(itemList);
+        const subtotalText = order.contains_unpriced_items
+          ? `Estimated subtotal: $${(order.estimated_subtotal_cents / 100).toFixed(2)} + items to price`
+          : `Estimated subtotal: $${(order.estimated_subtotal_cents / 100).toFixed(2)}`;
+        content.append(makeElement("p", "order-card-total", subtotalText));
+
+        const actions = makeElement("div", "order-card-actions");
+        const status = document.createElement("select");
+        status.setAttribute("aria-label", `Status for order ${order.id.slice(0, 8)}`);
+        for (const value of ["new", "accepted", "preparing", "ready", "completed", "cancelled"]) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value[0].toUpperCase() + value.slice(1);
+          status.append(option);
+        }
+        status.value = order.status;
+        status.addEventListener("change", () => updateOrderStatus(order, status.value, status));
+        const print = makeElement("button", "button secondary", "Print order");
+        print.type = "button";
+        print.addEventListener("click", () => printOrder(order));
+        actions.append(status, print);
+        card.append(content, actions);
+        ordersList.append(card);
+      }
+    }
+
+    async function loadOrders() {
+      ordersMessage.textContent = "Refreshing orders...";
+      const { data, error } = await supabaseClient
+        .from("orders")
+        .select("id, created_at, customer_name, customer_phone, items, estimated_subtotal_cents, contains_unpriced_items, status")
+        .order("created_at", { ascending: false })
+        .limit(100);
+      if (error) {
+        ordersMessage.textContent = "Could not load orders. Verify this account is enrolled as staff.";
+        return;
+      }
+      ordersMessage.textContent = `Updated ${new Date().toLocaleTimeString()}.`;
+      renderOrders(data || []);
+    }
+
+    function setSession(session) {
+      const signedIn = Boolean(session);
+      loginForm.hidden = signedIn;
+      ordersApp.hidden = !signedIn;
+      if (refreshTimer) clearInterval(refreshTimer);
+      if (signedIn) {
+        loadOrders();
+        refreshTimer = setInterval(loadOrders, 15000);
+      }
+    }
+
+    if (!config?.supabaseUrl || !config?.supabaseAnonKey || !window.supabase) {
+      setupMessage.hidden = false;
+    } else {
+      supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+      loginForm.hidden = false;
+      supabaseClient.auth.getSession().then(({ data }) => setSession(data.session));
+      supabaseClient.auth.onAuthStateChange((_event, session) => setSession(session));
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        loginMessage.textContent = "Signing in...";
+        const { error } = await supabaseClient.auth.signInWithPassword({
+          email: document.querySelector("#staff-email").value.trim(),
+          password: document.querySelector("#staff-password").value
+        });
+        loginMessage.textContent = error ? "Sign-in failed. Check your staff account and password." : "";
+      });
+
+      document.querySelector("#refresh-orders").addEventListener("click", loadOrders);
+      document.querySelector("#sign-out").addEventListener("click", () => supabaseClient.auth.signOut());
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+project_id = "alrayesmeatsandeats"
+
+[functions.place-order]
+verify_jwt = true
