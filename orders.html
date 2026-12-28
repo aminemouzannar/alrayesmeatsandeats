@@ -110,8 +110,18 @@
       <label class="field" for="staff-email">Email<input id="staff-email" type="email" autocomplete="username" required></label>
       <label class="field" for="staff-password">Password<input id="staff-password" type="password" autocomplete="current-password" required></label>
       <button class="button" type="submit">Sign in</button>
+      <button class="button secondary" type="button" id="reset-password">Send password reset email</button>
       <p class="status-message" id="login-message" role="status"></p>
     </form>
+
+    <form class="login-panel" id="password-form" hidden>
+      <h2>Set a new password</h2>
+      <label class="field" for="new-password">New password<input id="new-password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="field" for="confirm-password">Confirm password<input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="button" type="submit">Save password</button>
+      <p class="status-message" id="password-message" role="status"></p>
+    </form>
+    <p class="notice" id="password-success" role="status" hidden>Password updated successfully.</p>
 
     <section id="orders-app" hidden aria-label="Restaurant orders">
       <div class="orders-toolbar">
@@ -141,12 +151,20 @@
     const setupMessage = document.querySelector("#setup-message");
     const loginForm = document.querySelector("#login-form");
     const loginMessage = document.querySelector("#login-message");
+    const passwordForm = document.querySelector("#password-form");
+    const passwordMessage = document.querySelector("#password-message");
+    const passwordSuccess = document.querySelector("#password-success");
     const ordersApp = document.querySelector("#orders-app");
     const ordersList = document.querySelector("#orders-list");
     const ordersMessage = document.querySelector("#orders-message");
     const orderById = new Map();
     let supabaseClient;
     let refreshTimer;
+    let currentSession = null;
+    let recoveringPassword = sessionStorage.getItem("al-rayes-password-recovery") === "true";
+    const authParams = new URLSearchParams(window.location.hash.slice(1));
+    const recoveryLink = authParams.get("type") === "recovery";
+    const authLinkError = authParams.has("error") || new URLSearchParams(window.location.search).has("error");
 
     function makeElement(tag, className, text) {
       const element = document.createElement(tag);
@@ -258,12 +276,18 @@
     }
 
     function setSession(session) {
+      currentSession = session;
       const signedIn = Boolean(session);
+      if (!signedIn) {
+        recoveringPassword = false;
+        sessionStorage.removeItem("al-rayes-password-recovery");
+      }
       loginForm.hidden = signedIn;
-      ordersApp.hidden = !signedIn;
+      passwordForm.hidden = !signedIn || !recoveringPassword;
+      ordersApp.hidden = !signedIn || recoveringPassword;
       if (refreshTimer) clearInterval(refreshTimer);
-      if (signedIn) {
-        loadOrders();
+      if (signedIn && !recoveringPassword) {
+        setTimeout(loadOrders, 0);
         refreshTimer = setInterval(loadOrders, 15000);
       }
     }
@@ -272,9 +296,16 @@
       setupMessage.hidden = false;
     } else {
       supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
-      loginForm.hidden = false;
-      supabaseClient.auth.getSession().then(({ data }) => setSession(data.session));
-      supabaseClient.auth.onAuthStateChange((_event, session) => setSession(session));
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") {
+          recoveringPassword = true;
+          sessionStorage.setItem("al-rayes-password-recovery", "true");
+        }
+        if (event === "INITIAL_SESSION" && (authLinkError || (recoveryLink && !session))) {
+          loginMessage.textContent = "The reset link is invalid or expired. Request a new one below.";
+        }
+        setSession(session);
+      });
 
       loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -284,6 +315,55 @@
           password: document.querySelector("#staff-password").value
         });
         loginMessage.textContent = error ? "Sign-in failed. Check your staff account and password." : "";
+      });
+
+      document.querySelector("#reset-password").addEventListener("click", async (event) => {
+        const email = document.querySelector("#staff-email");
+        if (!email.reportValidity()) return;
+        const button = event.currentTarget;
+        button.disabled = true;
+        loginMessage.textContent = "Sending reset email...";
+        try {
+          const redirectTo = new URL("orders.html", window.location.href).href;
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(email.value.trim(), { redirectTo });
+          loginMessage.textContent = error
+            ? "Could not send the reset email. Please try again."
+            : "If this email has an account, check your inbox for a password reset link.";
+        } catch (error) {
+          console.error("Password reset request failed:", error);
+          loginMessage.textContent = "Could not send the reset email. Check your connection and try again.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      passwordForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const password = document.querySelector("#new-password").value;
+        if (password !== document.querySelector("#confirm-password").value) {
+          passwordMessage.textContent = "Passwords do not match.";
+          return;
+        }
+        const button = passwordForm.querySelector('button[type="submit"]');
+        button.disabled = true;
+        passwordMessage.textContent = "Saving password...";
+        try {
+          const { error } = await supabaseClient.auth.updateUser({ password });
+          if (error) {
+            passwordMessage.textContent = `Could not update password: ${error.message}`;
+            return;
+          }
+          passwordForm.reset();
+          recoveringPassword = false;
+          sessionStorage.removeItem("al-rayes-password-recovery");
+          passwordSuccess.hidden = false;
+          setSession(currentSession);
+        } catch (error) {
+          console.error("Password update failed:", error);
+          passwordMessage.textContent = "Could not update password. Check your connection and try again.";
+        } finally {
+          button.disabled = false;
+        }
       });
 
       document.querySelector("#refresh-orders").addEventListener("click", loadOrders);

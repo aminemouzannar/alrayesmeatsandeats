@@ -45,6 +45,7 @@ The site now has a Supabase-backed order flow scaffold. Until a Supabase project
    ```
 
 3. Publish the site and open `orders.html`. Staff sign in there to view new orders, update their status, and print an order.
+4. In Supabase Authentication > URL Configuration, add the published `orders.html` URL to Redirect URLs (for example, `https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/orders.html`). After publishing the updated page, staff can enter their email and select **Send password reset email**, then follow the new link to set a password. Links sent from the Supabase dashboard use the configured Site URL instead and may not open the password form.
 
 ## Printing And Price Notes
 
